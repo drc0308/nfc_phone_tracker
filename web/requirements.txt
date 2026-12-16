@@ -1,0 +1,19 @@
+# Every package web/ needs, pinned to exact versions (Bazel requires that).
+# Flask 3.0.x, waitress 3.0.0 and SQLAlchemy 2.0.x are the last to support
+# the Pi's Python 3.8.
+# To update: pip install the new version in web/.venv, then copy the pins from
+# `web/.venv/bin/pip freeze` (skip pkg_resources, an Ubuntu quirk).
+blinker==1.8.2
+click==8.1.8
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1
+greenlet==3.1.1
+importlib_metadata==8.5.0
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==2.1.5
+SQLAlchemy==2.0.59
+typing_extensions==4.13.2
+waitress==3.0.0
+Werkzeug==3.0.6
+zipp==3.20.2

@@ -1,0 +1,8 @@
+# Language standard: C++17 for every build (host, tests, and --config=pi).
+# --host_cxxopt covers tools Bazel builds to run on WSL during the build.
+build --cxxopt=-std=c++17
+build --host_cxxopt=-std=c++17
+
+# Cross-compile for the Raspberry Pi:  bazel build --config=pi //app:nfc_timer_app
+build:pi --platforms=//platforms:rpi_arm64
+build:pi --compilation_mode=opt

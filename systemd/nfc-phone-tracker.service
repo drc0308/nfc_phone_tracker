@@ -1,0 +1,16 @@
+# Installed by tools/deploy.sh <ssh-host> service, which fills in the
+# placeholders for the user and home folder.
+[Unit]
+Description=NFC phone tracker and web page
+Wants=time-sync.target
+After=time-sync.target
+
+[Service]
+User=@USER@
+ExecStart=@HOME@/nfc_tracker_service/start.sh
+SyslogIdentifier=nfc-phone-tracker
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

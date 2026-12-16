@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phone In The Box</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Phone In The Box Stats</h1>
+
+    <section class="card" id="active-card">
+      <h2>On the reader now</h2>
+      <p id="active-text">Loading…</p>
+    </section>
+
+    <section class="card">
+      <div class="controls">
+        <label>
+          Tag
+          <select id="tag-select">
+            {% for uid in uids %}
+              <option value="{{ uid }}">{{ uid }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          Days
+          <select id="days-select">
+            <option value="7" selected>7</option>
+            <option value="30">30</option>
+          </select>
+        </label>
+      </div>
+      <p id="chart-message" hidden></p>
+      <div class="chart-box">
+        <canvas id="daily-chart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chart.js 4.5.1 (MIT), vendored so the page works without internet. -->
+  <script src="{{ url_for('static', filename='chart.umd.min.js') }}"></script>
+  <script type="module"
+          src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>

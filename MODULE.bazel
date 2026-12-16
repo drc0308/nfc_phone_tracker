@@ -1,0 +1,27 @@
+module(name = "nfc_phone_tracker")
+
+bazel_dep(name = "rules_cc", version = "0.2.28")
+bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "sqlite3", version = "3.54.1")  # app: tag database, dep "@sqlite3"
+bazel_dep(name = "rules_python", version = "2.5.2")  # web/
+bazel_dep(name = "googletest", version = "1.17.0.bcr.2", dev_dependency = True)
+
+# Our cross toolchain for the Raspberry Pi (only selected when --platforms targets aarch64).
+register_toolchains("//toolchains:all")
+
+# Python for web/. rules_python has no hermetic 3.8 (the Pi's Python), so
+# Bazel runs 3.9; web/requirements.txt is pinned to versions that support
+# both. On the Pi, web/ runs from a venv instead (tools/web_venv.sh).
+python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+python.toolchain(
+    is_default = True,
+    python_version = "3.9",
+)
+
+pip = use_extension("@rules_python//python/extensions:pip.bzl", "pip")
+pip.parse(
+    hub_name = "pypi",
+    python_version = "3.9",
+    requirements_lock = "//web:requirements.txt",
+)
+use_repo(pip, "pypi")

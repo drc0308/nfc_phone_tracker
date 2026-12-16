@@ -1,0 +1,20 @@
+# Bazel output symlinks
+/bazel-*
+
+# Vendor PDFs: copyrighted NXP documents, local reference only
+/docs/vendor/
+
+__pycache__/
+
+# Python proof of concept: local only
+/poc/
+
+# Claude Code: rules, notes and docs stay local
+/.claude/
+
+# Logs pulled from the Pi (tools/deploy.sh logs)
+/logs/
+
+# Python venv and local databases (web/)
+web/.venv/
+*.db

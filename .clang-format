@@ -1,0 +1,10 @@
+# Google C++ style: https://google.github.io/styleguide/cppguide.html
+# Format: clang-format -i $(git ls-files '*.h' '*.cc')  (or find, see .claude/rules/cpp-style.md)
+BasedOnStyle: Google
+DerivePointerAlignment: false
+PointerAlignment: Left
+# Project preference: never put an if/loop body on the same line; always braces.
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortFunctionsOnASingleLine: Empty
