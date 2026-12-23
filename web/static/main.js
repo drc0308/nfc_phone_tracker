@@ -20,6 +20,8 @@ const chartMessage = /** @type {!HTMLElement} */ (
   document.getElementById('chart-message'));
 const chartCanvas = /** @type {!HTMLCanvasElement} */ (
   document.getElementById('daily-chart'));
+const statsText = /** @type {!HTMLElement} */ (
+  document.getElementById('stats-text'));
 
 /** @type {?Chart} Created on the first chart refresh. */
 let dailyChart = null;
@@ -80,6 +82,7 @@ async function refreshActive() {
         ensureTagOption(active.uid);
         tagSelect.value = active.uid;
         refreshChart();
+        refreshStats();
       }
     }
   } catch (e) {
@@ -140,14 +143,47 @@ async function refreshChart() {
   }
 }
 
+/**
+ * Redraws the stats box from GET /api/stats/<uid>?days=N.
+ */
+async function refreshStats() {
+  const uid = tagSelect.value;
+  if (uid === '') {
+    statsText.textContent = 'No tag selected';
+    return;
+  }
+  try {
+    const stats = await fetchJson(
+        `/api/stats/${encodeURIComponent(uid)}?days=${daysSelect.value}`);
+
+    const entries = stats.days.map((d) => [d.date.slice(5), d.seconds]);
+    const maxKeyValPair = entries.reduce((a, b) => (b[1] > a[1] ? b : a));
+
+    if (maxKeyValPair[1] === 0) {
+      statsText.textContent = 'No time recorded';
+      return;
+    }
+
+    statsText.textContent = 'Best day ' + maxKeyValPair[0] + ' with time ' +
+        formatDuration(maxKeyValPair[1]);
+  } catch (e) {
+    statsText.textContent = 'Failed to load stats';
+    console.error(e);
+  }
+}
+
 /** Wires up the selectors and starts the refresh timers. */
 function main() {
   tagSelect.addEventListener('change', refreshChart);
+  tagSelect.addEventListener('change', refreshStats);
   daysSelect.addEventListener('change', refreshChart);
+  daysSelect.addEventListener('change', refreshStats);
   refreshActive();
   refreshChart();
+  refreshStats();
   setInterval(refreshActive, ACTIVE_REFRESH_MS);
   setInterval(refreshChart, CHART_REFRESH_MS);
+  setInterval(refreshStats, CHART_REFRESH_MS);
 }
 
 main();
