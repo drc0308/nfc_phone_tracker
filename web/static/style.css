@@ -74,3 +74,8 @@ select {
 #chart-message {
   color: var(--muted);
 }
+
+#stats-text {
+  margin: 0;
+  font-size: 1.25rem;
+}
